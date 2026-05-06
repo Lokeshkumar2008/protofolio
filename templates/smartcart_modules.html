@@ -1,0 +1,512 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Projects | Portfolio</title>
+    <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <style>
+        :root {
+            --bg: #070d1a;
+            --surface: #0d1526;
+            --surface2: #111e35;
+            --border: rgba(255,255,255,0.07);
+            --accent: #3b82f6;
+            --accent2: #60a5fa;
+            --text: #f0f4ff;
+            --muted: #7a90b0;
+            --card-hover: #162038;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            background: var(--bg);
+            color: var(--text);
+            font-family: 'DM Sans', sans-serif;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        /* ── Canvas BG ── */
+        #bg-canvas {
+            position: fixed;
+            inset: 0;
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        /* ── Navbar ── */
+        nav {
+            position: fixed;
+            top: 0; left: 0; right: 0;
+            z-index: 100;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 1.1rem 6%;
+            background: rgba(7, 13, 26, 0.75);
+            backdrop-filter: blur(18px);
+            border-bottom: 1px solid var(--border);
+        }
+
+        .logo {
+            font-family: 'Syne', sans-serif;
+            font-weight: 800;
+            font-size: 1.45rem;
+            color: var(--text);
+            text-decoration: none;
+            letter-spacing: 0.5px;
+        }
+        .logo span { color: var(--accent); }
+
+        .nav-links {
+            display: flex;
+            gap: 2.2rem;
+            list-style: none;
+        }
+        .nav-links a {
+            color: var(--muted);
+            text-decoration: none;
+            font-size: 0.95rem;
+            font-weight: 500;
+            transition: color 0.25s;
+        }
+        .nav-links a:hover { color: var(--text); }
+
+        .nav-links .active-link {
+            background: var(--accent);
+            color: #fff;
+            padding: 0.38rem 1.1rem;
+            border-radius: 50px;
+            font-weight: 600;
+        }
+        .nav-links .active-link:hover { color: #fff; opacity: 0.9; }
+
+        .menu-toggle {
+            display: none;
+            color: var(--text);
+            font-size: 1.4rem;
+            cursor: pointer;
+        }
+
+        /* ── Hero ── */
+        .hero {
+            position: relative;
+            z-index: 10;
+            padding: 11rem 6% 5rem;
+            text-align: center;
+        }
+
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: rgba(59,130,246,0.12);
+            border: 1px solid rgba(59,130,246,0.3);
+            color: var(--accent2);
+            padding: 0.4rem 1.2rem;
+            border-radius: 50px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            margin-bottom: 2.2rem;
+            animation: fadeDown 0.8s ease both;
+        }
+        .hero-badge::before {
+            content: '';
+            width: 7px; height: 7px;
+            border-radius: 50%;
+            background: var(--accent);
+            animation: pulse 1.5s infinite;
+        }
+
+        @keyframes pulse {
+            0%,100% { opacity: 1; transform: scale(1); }
+            50% { opacity: 0.4; transform: scale(1.4); }
+        }
+
+        .hero h1 {
+            font-family: 'Syne', sans-serif;
+            font-size: clamp(3.5rem, 9vw, 7.5rem);
+            font-weight: 800;
+            line-height: 1.0;
+            letter-spacing: -2px;
+            animation: fadeDown 0.9s 0.1s ease both;
+        }
+        .hero h1 .white { color: var(--text); }
+        .hero h1 .blue  { color: var(--accent); display: block; }
+
+        .hero-underline {
+            width: 60px; height: 3px;
+            background: var(--accent);
+            margin: 1.4rem auto;
+            border-radius: 2px;
+            animation: fadeDown 0.9s 0.2s ease both;
+        }
+
+        .hero-sub {
+            color: var(--muted);
+            font-size: 1.05rem;
+            max-width: 540px;
+            margin: 0 auto 0;
+            line-height: 1.75;
+            animation: fadeDown 0.9s 0.3s ease both;
+        }
+
+        @keyframes fadeDown {
+            from { opacity: 0; transform: translateY(-22px); }
+            to   { opacity: 1; transform: translateY(0); }
+        }
+
+        /* ── Projects Grid ── */
+        .projects-section {
+            position: relative;
+            z-index: 10;
+            padding: 2rem 6% 6rem;
+            max-width: 1300px;
+            margin: 0 auto;
+        }
+
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+            gap: 1.6rem;
+        }
+
+        .project-card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            padding: 2rem 2rem 1.8rem;
+            position: relative;
+            overflow: hidden;
+            cursor: pointer;
+            transition: background 0.3s, transform 0.3s, border-color 0.3s, box-shadow 0.3s;
+            text-decoration: none;
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+            animation: cardIn 0.7s ease both;
+        }
+
+        .project-card:nth-child(1) { animation-delay: 0.1s; }
+        .project-card:nth-child(2) { animation-delay: 0.2s; }
+        .project-card:nth-child(3) { animation-delay: 0.3s; }
+        .project-card:nth-child(4) { animation-delay: 0.4s; }
+        .project-card:nth-child(5) { animation-delay: 0.5s; }
+        .project-card:nth-child(6) { animation-delay: 0.6s; }
+
+        @keyframes cardIn {
+            from { opacity: 0; transform: translateY(30px); }
+            to   { opacity: 1; transform: translateY(0); }
+        }
+
+        .project-card:hover {
+            background: var(--card-hover);
+            border-color: rgba(59,130,246,0.4);
+            transform: translateY(-6px);
+            box-shadow: 0 20px 50px rgba(37,99,235,0.18);
+        }
+
+        /* Glow on hover */
+        .project-card::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            border-radius: 20px;
+            background: radial-gradient(ellipse at top left, rgba(59,130,246,0.08), transparent 60%);
+            opacity: 0;
+            transition: opacity 0.4s;
+        }
+        .project-card:hover::after { opacity: 1; }
+
+        /* External link icon */
+        .card-ext {
+            position: absolute;
+            top: 1.3rem; right: 1.3rem;
+            color: var(--muted);
+            font-size: 0.85rem;
+            transition: color 0.25s, transform 0.25s;
+            background: var(--surface2);
+            width: 32px; height: 32px;
+            border-radius: 8px;
+            display: flex; align-items: center; justify-content: center;
+            border: 1px solid var(--border);
+        }
+        .project-card:hover .card-ext {
+            color: var(--accent2);
+            transform: translate(2px,-2px);
+        }
+
+        .card-icon {
+            width: 56px; height: 56px;
+            border-radius: 14px;
+            background: rgba(59,130,246,0.12);
+            border: 1px solid rgba(59,130,246,0.2);
+            display: flex; align-items: center; justify-content: center;
+            font-size: 1.5rem;
+            color: var(--accent2);
+            transition: background 0.3s, transform 0.3s;
+        }
+        .project-card:hover .card-icon {
+            background: rgba(59,130,246,0.22);
+            transform: scale(1.08) rotate(-4deg);
+        }
+
+        .card-title {
+            font-family: 'Syne', sans-serif;
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: var(--text);
+            padding-right: 2rem;
+        }
+
+        .card-desc {
+            color: var(--muted);
+            font-size: 0.93rem;
+            line-height: 1.7;
+        }
+
+        .card-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin-top: auto;
+            padding-top: 0.5rem;
+        }
+        .tag {
+            background: rgba(59,130,246,0.1);
+            border: 1px solid rgba(59,130,246,0.2);
+            color: var(--accent2);
+            font-size: 0.75rem;
+            font-weight: 600;
+            padding: 0.25rem 0.7rem;
+            border-radius: 50px;
+            letter-spacing: 0.3px;
+        }
+
+        /* ── Footer ── */
+        footer {
+            position: relative;
+            z-index: 10;
+            background: var(--surface);
+            border-top: 1px solid var(--border);
+            padding: 2.5rem 6%;
+            text-align: center;
+        }
+        .footer-logo {
+            font-family: 'Syne', sans-serif;
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: var(--text);
+            margin-bottom: 0.5rem;
+        }
+        .footer-logo span { color: var(--accent); }
+        .footer-tagline {
+            color: var(--accent2);
+            font-size: 0.9rem;
+            font-weight: 500;
+            margin-bottom: 1.8rem;
+        }
+        .footer-bottom {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-top: 1px solid var(--border);
+            padding-top: 1.5rem;
+            color: var(--muted);
+            font-size: 0.87rem;
+        }
+
+        /* ── Mobile ── */
+        @media (max-width: 768px) {
+            .nav-links { display: none; }
+            .menu-toggle { display: block; }
+            .nav-links.open {
+                display: flex;
+                flex-direction: column;
+                position: absolute;
+                top: 100%; left: 0; right: 0;
+                background: rgba(7,13,26,0.97);
+                padding: 2rem;
+                gap: 1.5rem;
+                border-bottom: 1px solid var(--border);
+            }
+            .hero h1 { letter-spacing: -1px; }
+            .projects-grid { grid-template-columns: 1fr; }
+            .footer-bottom { flex-direction: column; gap: 0.6rem; }
+        }
+    </style>
+</head>
+<body>
+
+<canvas id="bg-canvas"></canvas>
+
+<!-- Navbar -->
+<nav id="navbar">
+    <a href="/" class="logo">M<span>·</span>Portfolio</a>
+    <ul class="nav-links" id="navLinks">
+        <li><a href="/">Home</a></li>
+        <li><a href="/about">About</a></li>
+        <li><a href="/projects" class="active-link">Projects</a></li>
+    </ul>
+    <div class="menu-toggle" onclick="toggleMenu()"><i class="fas fa-bars"></i></div>
+</nav>
+
+<!-- Hero -->
+<section class="hero">
+    <div class="hero-badge">My Work</div>
+    <h1>
+        <span class="white">Things I've</span>
+        <span class="blue">Built &amp; Shipped</span>
+    </h1>
+    <div class="hero-underline"></div>
+    <p class="hero-sub">A collection of web applications crafted with clean code, scalable backends, and interfaces that are intuitive to use.</p>
+</section>
+
+<!-- Projects -->
+<section class="projects-section">
+    <div class="projects-grid">
+
+        <!-- Notes Management System -->
+        <a href="/notes" class="project-card">
+            <div class="card-ext"><i class="fas fa-arrow-up-right-from-square"></i></div>
+            <div class="card-icon"><i class="fas fa-book-open"></i></div>
+            <div class="card-title">Notes Management System</div>
+            <p class="card-desc">Create, edit and manage notes efficiently. A clean full-stack notes app with user authentication and real-time updates.</p>
+            <div class="card-tags">
+                <span class="tag">Flask</span>
+                <span class="tag">SQLite</span>
+                <span class="tag">CRUD</span>
+            </div>
+        </a>
+
+        <!-- Smart Cart -->
+        <a href="/smartcart" class="project-card">
+            <div class="card-ext"><i class="fas fa-arrow-up-right-from-square"></i></div>
+            <div class="card-icon"><i class="fas fa-cart-shopping"></i></div>
+            <div class="card-title">Smart Cart</div>
+            <p class="card-desc">E-commerce cart with payment integration including user, admin, and super admin modules with full order management.</p>
+            <div class="card-tags">
+                <span class="tag">Flask</span>
+                <span class="tag">Razorpay</span>
+                <span class="tag">Admin Panel</span>
+            </div>
+        </a>
+
+        <!-- Employee Management System -->
+        <a href="/ems" class="project-card">
+            <div class="card-ext"><i class="fas fa-arrow-up-right-from-square"></i></div>
+            <div class="card-icon"><i class="fas fa-users"></i></div>
+            <div class="card-title">Employee Management System</div>
+            <p class="card-desc">A system to manage employee records, roles and operations efficiently with department management and reporting.</p>
+            <div class="card-tags">
+                <span class="tag">Flask</span>
+                <span class="tag">MySQL</span>
+                <span class="tag">Roles</span>
+            </div>
+        </a>
+
+        <!-- Add more cards below as needed -->
+        <a href="/portfolio" class="project-card">
+            <div class="card-ext"><i class="fas fa-arrow-up-right-from-square"></i></div>
+            <div class="card-icon"><i class="fas fa-user-tie"></i></div>
+            <div class="card-title">Developer Portfolio</div>
+            <p class="card-desc">This very portfolio — built with Flask, featuring animated UI, project showcases, and a contact system.</p>
+            <div class="card-tags">
+                <span class="tag">Flask</span>
+                <span class="tag">CSS Animations</span>
+                <span class="tag">Particles.js</span>
+            </div>
+        </a>
+
+    </div>
+</section>
+
+<!-- Footer -->
+<footer>
+    <div class="footer-logo">M<span>·</span>Portfolio</div>
+    <div class="footer-tagline">🚀 Keep Building. More coming soon...</div>
+    <div class="footer-bottom">
+        <p>© 2026 G Lokesh. All rights reserved.</p>
+        <p>Designed with <i class="fas fa-heart" style="color:#ef4444;"></i> using Flask</p>
+    </div>
+</footer>
+
+<script>
+// Animated canvas particles
+const canvas = document.getElementById('bg-canvas');
+const ctx = canvas.getContext('2d');
+let W, H, particles = [];
+
+function resize() {
+    W = canvas.width = window.innerWidth;
+    H = canvas.height = window.innerHeight;
+}
+resize();
+window.addEventListener('resize', resize);
+
+function rand(a, b) { return a + Math.random() * (b - a); }
+
+class Particle {
+    constructor() { this.reset(); }
+    reset() {
+        this.x = rand(0, W);
+        this.y = rand(0, H);
+        this.r = rand(1, 2.5);
+        this.vx = rand(-0.3, 0.3);
+        this.vy = rand(-0.3, 0.3);
+        this.alpha = rand(0.15, 0.45);
+    }
+    update() {
+        this.x += this.vx;
+        this.y += this.vy;
+        if (this.x < 0 || this.x > W || this.y < 0 || this.y > H) this.reset();
+    }
+    draw() {
+        ctx.beginPath();
+        ctx.arc(this.x, this.y, this.r, 0, Math.PI * 2);
+        ctx.fillStyle = `rgba(59,130,246,${this.alpha})`;
+        ctx.fill();
+    }
+}
+
+for (let i = 0; i < 55; i++) particles.push(new Particle());
+
+function drawLines() {
+    for (let i = 0; i < particles.length; i++) {
+        for (let j = i+1; j < particles.length; j++) {
+            const dx = particles[i].x - particles[j].x;
+            const dy = particles[i].y - particles[j].y;
+            const d = Math.sqrt(dx*dx + dy*dy);
+            if (d < 140) {
+                ctx.beginPath();
+                ctx.moveTo(particles[i].x, particles[i].y);
+                ctx.lineTo(particles[j].x, particles[j].y);
+                ctx.strokeStyle = `rgba(59,130,246,${0.12 * (1 - d/140)})`;
+                ctx.lineWidth = 0.7;
+                ctx.stroke();
+            }
+        }
+    }
+}
+
+function loop() {
+    ctx.clearRect(0, 0, W, H);
+    particles.forEach(p => { p.update(); p.draw(); });
+    drawLines();
+    requestAnimationFrame(loop);
+}
+loop();
+
+// Mobile menu
+function toggleMenu() {
+    document.getElementById('navLinks').classList.toggle('open');
+}
+</script>
+
+</body>
+</html>
